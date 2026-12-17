@@ -1,0 +1,17 @@
+{
+  "name": "Fairshare",
+  "short_name": "Fairshare",
+  "description": "Group expense sharing with debt simplification and UPI settle-up",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#faf6ee",
+  "theme_color": "#6ecfaa",
+  "shortcuts": [
+    {
+      "name": "Quick Add Expense",
+      "short_name": "Quick Add",
+      "description": "Quickly add an expense",
+      "url": "/quick-add"
+    }
+  ]
+}

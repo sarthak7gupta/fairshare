@@ -1,0 +1,41 @@
+version: "3"
+
+tasks:
+  install:
+    desc: Install Python dependencies with uv
+    cmds:
+      - uv sync
+
+  dev:
+    desc: Run API on http://0.0.0.0:8000 (localhost + LAN devices)
+    cmds:
+      - uv run uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
+
+  test:
+    desc: Run pytest (unit + integration)
+    cmds:
+      - uv run pytest
+
+  test:integration:
+    desc: Run API integration tests only
+    cmds:
+      - uv run pytest -m integration
+
+  lint:
+    desc: Ruff check/format and mypy (same as CI-style gate)
+    cmds:
+      - uv run ruff check --fix --unsafe-fixes .
+      - uv run ruff format .
+      - uv run mypy . --explicit-package-bases
+
+  pre-commit:install:
+    desc: Install git pre-commit hook (run from repo root)
+    dir: ..
+    cmds:
+      - uv run --project backend pre-commit install --config backend/.pre-commit-config.yaml
+
+  pre-commit:run:
+    desc: Run pre-commit on staged files
+    dir: ..
+    cmds:
+      - uv run --project backend pre-commit run --config backend/.pre-commit-config.yaml

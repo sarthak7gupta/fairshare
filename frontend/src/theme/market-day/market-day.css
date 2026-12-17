@@ -1,0 +1,445 @@
+/* Market Day theme — light default, dark via [data-md-mode="dark"] */
+
+.market-day-root {
+  --md-canvas: #fff8e7;
+  --md-ink: #1c1917;
+  --md-muted: #6b6560;
+  --md-green: #006b3f;
+  --md-green-soft: rgba(0, 107, 63, 0.12);
+  --md-green-fg: #fff8e7;
+  --md-green-fill: #006b3f;
+  --md-band-bg: #006b3f;
+  --md-band-fg: #fff8e7;
+  --md-amber: #c2410c;
+  --md-amber-soft: rgba(194, 65, 12, 0.12);
+  --md-surface: #ffffff;
+  --md-surface-raised: #fffdf8;
+  --md-border: rgba(0, 107, 63, 0.22);
+  --md-border-strong: #006b3f;
+  --md-shadow: #006b3f;
+  --md-danger: #9a3412;
+  --md-success: #006b3f;
+  --md-focus: rgba(0, 107, 63, 0.4);
+  --md-selection: rgba(0, 107, 63, 0.2);
+  font-family: var(--font-md-body), "Karla", ui-sans-serif, system-ui, sans-serif;
+  font-feature-settings: "kern" 1, "liga" 1;
+  color: var(--md-ink);
+  background-color: var(--md-canvas);
+  caret-color: var(--md-green);
+}
+
+.market-day-root[data-md-mode="dark"] {
+  --md-canvas: #13110f;
+  --md-ink: #faf6ee;
+  --md-muted: #9a9285;
+  --md-green: #6ecfaa;
+  --md-green-soft: rgba(110, 207, 170, 0.1);
+  --md-green-fg: #faf6ee;
+  --md-green-fill: #1f5642;
+  --md-band-bg: #1a2f26;
+  --md-band-fg: #faf6ee;
+  --md-amber: #e8952f;
+  --md-amber-soft: rgba(232, 149, 47, 0.12);
+  --md-surface: #1c1916;
+  --md-surface-raised: #252119;
+  --md-border: rgba(232, 201, 138, 0.14);
+  --md-border-strong: #6ecfaa;
+  --md-shadow: rgba(0, 0, 0, 0.5);
+  --md-danger: #f0a070;
+  --md-success: #6ecfaa;
+  --md-focus: rgba(110, 207, 170, 0.35);
+  --md-selection: rgba(232, 149, 47, 0.22);
+}
+
+.market-day-root h1,
+.market-day-root h2,
+.market-day-root h3,
+.market-day-root .md-display {
+  font-family: var(--font-md-display), "Rubik", var(--font-md-body), sans-serif;
+  letter-spacing: -0.025em;
+  font-weight: 800;
+}
+
+.market-day-root ::selection {
+  background: var(--md-selection);
+  color: inherit;
+}
+
+.market-day-root .md-card {
+  background: var(--md-surface);
+  border: 2px solid var(--md-border);
+  border-radius: 1rem;
+}
+
+.market-day-root .md-card-raised {
+  background: var(--md-surface);
+  border: 2px solid var(--md-border);
+  border-radius: 1rem;
+  box-shadow: 4px 4px 0 var(--md-shadow);
+}
+
+.market-day-root[data-md-mode="dark"] .md-card-raised {
+  box-shadow:
+    0 0 0 1px var(--md-border),
+    0 16px 48px rgba(0, 0, 0, 0.55),
+    inset 0 1px 0 rgba(250, 246, 238, 0.04);
+}
+
+.market-day-root .md-input {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border-radius: 0.75rem;
+  border: 2px solid var(--md-border);
+  background: var(--md-surface-raised);
+  color: var(--md-ink);
+  font-size: 0.9375rem;
+  font-family: inherit;
+}
+
+.market-day-root .md-input:focus {
+  outline: none;
+  border-color: var(--md-border-strong);
+  box-shadow: 0 0 0 3px var(--md-focus);
+}
+
+.market-day-root .md-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.25rem;
+  border-radius: 0.75rem;
+  font-size: 0.875rem;
+  font-weight: 700;
+  font-family: var(--font-md-display), "Rubik", sans-serif;
+  background: var(--md-amber);
+  color: #fff;
+  transition: filter 0.15s;
+}
+
+.market-day-root .md-btn-primary:hover {
+  filter: brightness(1.06);
+}
+
+.market-day-root[data-md-mode="dark"] .md-btn-primary {
+  background: var(--md-green-fill);
+  color: var(--md-green-fg);
+}
+
+.market-day-root[data-md-mode="dark"] .md-btn-primary:hover {
+  filter: brightness(1.08);
+}
+
+/** Icon chip inside primary CTAs — matches active auth tab on green, white on amber (light) */
+.market-day-root .md-btn-icon-chip {
+  display: inline-flex;
+  height: 2rem;
+  width: 2rem;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.5rem;
+  border: 2px solid rgba(255, 255, 255, 0.35);
+  background: rgba(255, 255, 255, 0.15);
+  color: inherit;
+}
+
+.market-day-root[data-md-mode="dark"] .md-btn-primary .md-btn-icon-chip {
+  border-color: rgba(250, 246, 238, 0.35);
+  background: rgba(250, 246, 238, 0.15);
+  color: var(--md-green-fg);
+}
+
+.market-day-root .md-auth-tab-chip {
+  display: inline-flex;
+  height: 2rem;
+  width: 2rem;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.5rem;
+}
+
+.market-day-root .md-auth-tab-chip--active {
+  background: rgba(250, 246, 238, 0.2);
+  color: var(--md-green-fg);
+}
+
+.market-day-root .md-auth-tab-chip--inactive {
+  background: var(--md-green-soft);
+  color: var(--md-green);
+}
+
+.market-day-root .md-auth-tab {
+  flex: 1;
+  padding: 0.625rem 0;
+  font-size: 0.875rem;
+  font-weight: 700;
+  transition: color 0.15s, background 0.15s;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.market-day-root .md-auth-tab--active {
+  background: var(--md-green-fill);
+  color: var(--md-green-fg);
+}
+
+.market-day-root .md-auth-tab--inactive {
+  color: var(--md-muted);
+}
+
+.market-day-root .md-btn-primary:disabled {
+  opacity: 0.55;
+}
+
+.market-day-root .md-btn-raised {
+  box-shadow: 4px 4px 0 var(--md-shadow);
+}
+
+.market-day-root[data-md-mode="dark"] .md-btn-raised {
+  box-shadow:
+    0 0 0 1px var(--md-border),
+    0 6px 0 var(--md-shadow),
+    0 10px 24px rgba(0, 0, 0, 0.35);
+}
+
+.market-day-root .md-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.65rem 1.15rem;
+  border-radius: 0.75rem;
+  font-size: 0.875rem;
+  font-weight: 700;
+  font-family: var(--font-md-display), "Rubik", sans-serif;
+  border: 2px solid var(--md-border-strong);
+  color: var(--md-green);
+  background: transparent;
+}
+
+.market-day-root .md-btn-green {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background: var(--md-green-fill);
+  color: var(--md-green-fg);
+  font-weight: 700;
+  font-family: var(--font-md-display), "Rubik", sans-serif;
+  border-radius: 0.75rem;
+  padding: 0.65rem 1rem;
+  font-size: 0.8125rem;
+}
+
+.market-day-root[data-md-mode="dark"] .md-btn-green {
+  color: var(--md-green-fg);
+}
+
+.market-day-root .md-band {
+  background: var(--md-band-bg);
+  color: var(--md-band-fg);
+}
+
+.market-day-root .md-band-text-link {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: inherit;
+  opacity: 0.88;
+  text-decoration: underline;
+  text-underline-offset: 0.2rem;
+  text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
+  transition: opacity 0.15s, text-decoration-color 0.15s;
+}
+
+.market-day-root .md-band-text-link:hover {
+  opacity: 1;
+  text-decoration-color: currentColor;
+}
+
+.market-day-root .md-perk-check {
+  display: flex;
+  height: 1.5rem;
+  width: 1.5rem;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  background: var(--md-green-fill);
+  color: var(--md-green-fg);
+}
+
+/** Landing section titles — no card surface; green rule only */
+.market-day-root .md-section-lead {
+  max-width: 42rem;
+}
+
+.market-day-root .md-section-lead h2 {
+  color: var(--md-ink);
+}
+
+.market-day-root .md-section-rule {
+  display: block;
+  width: 2.75rem;
+  height: 0.2rem;
+  border-radius: 999px;
+  background: var(--md-green);
+  margin-bottom: 0.75rem;
+}
+
+.market-day-root .md-section-lead--center {
+  text-align: center;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.market-day-root .md-section-lead--center .md-section-rule {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.market-day-root .md-label {
+  display: block;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  font-family: var(--font-md-display), "Rubik", sans-serif;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--md-muted);
+  margin-bottom: 0.375rem;
+}
+
+.market-day-root .md-frame {
+  border: 4px solid var(--md-border-strong);
+  border-radius: 1.5rem;
+  overflow: hidden;
+  background: var(--md-canvas);
+}
+
+.market-day-root[data-md-mode="dark"] .md-frame {
+  border-color: rgba(110, 207, 170, 0.35);
+}
+
+.market-day-root .md-frame-raised {
+  box-shadow: 4px 4px 0 var(--md-shadow);
+}
+
+.market-day-root[data-md-mode="dark"] .md-frame-raised {
+  box-shadow:
+    0 0 0 1px var(--md-border),
+    0 16px 48px rgba(0, 0, 0, 0.55),
+    inset 0 1px 0 rgba(250, 246, 238, 0.04);
+}
+
+.market-day-root .md-tabular {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
+
+.market-day-root .md-nav-link {
+  padding: 0.375rem 0.75rem;
+  border-radius: 0.5rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  transition: background 0.15s;
+}
+
+.market-day-root .md-nav-link:hover {
+  background: var(--md-green-soft);
+}
+
+.market-day-root .md-nav-link-active {
+  background: var(--md-green-soft);
+}
+
+.market-day-root .md-band .md-nav-link {
+  color: var(--md-band-fg);
+  opacity: 0.92;
+}
+
+.market-day-root .md-band .md-nav-link:hover {
+  background: rgba(250, 246, 238, 0.12);
+  opacity: 1;
+}
+
+.market-day-root .md-nav-icon-btn {
+  padding: 0.375rem;
+  border-radius: 0.5rem;
+  color: var(--md-band-fg);
+  opacity: 0.9;
+  transition: background 0.15s;
+}
+
+.market-day-root .md-nav-icon-btn:hover {
+  background: var(--md-green-soft);
+}
+
+.market-day-root .md-choice {
+  padding: 0.625rem;
+  border-radius: 0.75rem;
+  border: 2px solid var(--md-border);
+  text-align: left;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition:
+    border-color 0.15s,
+    background 0.15s;
+  background: var(--md-surface-raised);
+  color: var(--md-ink);
+}
+
+.market-day-root .md-choice:hover {
+  border-color: var(--md-border-strong);
+}
+
+.market-day-root .md-choice-selected {
+  border-color: var(--md-border-strong);
+  background: var(--md-green-soft);
+  color: var(--md-green);
+  font-weight: 700;
+}
+
+.market-day-root .md-theme-pill {
+  flex: 1;
+  padding: 0.75rem;
+  border-radius: 0.75rem;
+  border: 2px solid var(--md-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  transition:
+    border-color 0.15s,
+    background 0.15s;
+  color: var(--md-muted);
+  background: var(--md-surface-raised);
+}
+
+.market-day-root .md-theme-pill-selected {
+  border-color: var(--md-border-strong);
+  background: var(--md-green-soft);
+  color: var(--md-green);
+}
+
+.market-day-root .md-danger-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.5rem 0.875rem;
+  border-radius: 0.75rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  border: 2px solid color-mix(in srgb, var(--md-danger) 45%, transparent);
+  color: var(--md-danger);
+  background: color-mix(in srgb, var(--md-danger) 8%, transparent);
+}
+
+.market-day-root .md-danger-btn:hover {
+  background: color-mix(in srgb, var(--md-danger) 14%, transparent);
+}

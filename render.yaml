@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: fairshare-backend
+    runtime: docker
+    dockerfilePath: backend/Dockerfile
+    dockerContext: backend
+    plan: free
+    healthCheckPath: /
+    envVars:
+      - key: DATABASE_URL
+        # Neon connection string; configured as a secret on the service.
+        sync: false
+      - key: PGSSLROOTCERT
+        value: /etc/ssl/certs/ca-certificates.crt
+      - key: SECRET_KEY
+        generateValue: true

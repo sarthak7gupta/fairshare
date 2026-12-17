@@ -1,0 +1,47 @@
+repos:
+  - repo: https://github.com/astral-sh/uv-pre-commit
+    rev: 0.11.14
+    hooks:
+      - id: uv-lock
+        args: ["--project", "backend", "-p", "3.14"]
+        files: ^backend/(pyproject\.toml|uv\.lock)$
+      - id: uv-sync
+        args: ["--project", "backend", "-p", "3.14"]
+        files: ^backend/(pyproject\.toml|uv\.lock)$
+
+  - repo: https://github.com/sondrelg/pep585-upgrade
+    rev: v1.0
+    hooks:
+      - id: upgrade-type-hints
+        files: ^backend/
+
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.17.3
+    hooks:
+      - id: ruff-check
+        args: ["--fix", "--unsafe-fixes"]
+        files: ^backend/
+      - id: ruff-format
+        files: ^backend/
+
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      - id: check-added-large-files
+      - id: check-ast
+        files: ^backend/.*\.py$
+      - id: check-case-conflict
+      - id: check-docstring-first
+        files: ^backend/.*\.py$
+      - id: check-json
+      - id: check-merge-conflict
+      - id: check-toml
+      - id: check-yaml
+      - id: end-of-file-fixer
+      - id: mixed-line-ending
+        args: ["--fix=lf"]
+      - id: name-tests-test
+        args: ["--pytest-test-first"]
+        files: ^backend/tests/
+      - id: trailing-whitespace
+        args: ["--markdown-linebreak-ext=md"]

@@ -1,0 +1,66 @@
+# Internal docs & specs (excluded as requested)
+docs/
+PRODUCT.md
+DESIGN.md
+
+# Python
+backend/.venv/
+backend/__pycache__/
+backend/*/__pycache__/
+backend/*/*/__pycache__/
+backend/*.pyc
+backend/.pytest_cache/
+fairshare.db
+*.sqlite
+*.sqlite3
+
+# Node / Next.js
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+frontend/build/
+.next/
+*.tsbuildinfo
+mobile/node_modules/
+mobile/.expo/
+
+# Environment & OS
+.env
+.env.local
+.DS_Store
+*.log
+
+# Uploaded receipts (local dev / self-host)
+backend/uploads/
+uploads/
+.vercel
+.env*
+.flightdeck/state.json
+.flightdeck/worktrees/
+.flightdeck/agent-status
+.flightdeck/runtime/
+.flightdeck/hooks.toml
+
+# Local projects, tooling and generated data
+node_modules/
+mobile/
+e2e/
+scripts/write-mobile-lan-env.sh
+docker-compose.e2e.yml
+.flightdeck/
+graphify-out/
+INTERVIEW_GUIDE.md
+byob.txt
+*.db
+*.pem
+*.key
+*.p12
+*.sql
+*.dump
+*.bak
+.venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+__pycache__/
+*.pyc

@@ -1,0 +1,22 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+#guest-vs-account,
+#compare,
+#how-it-works,
+#simplified-debts,
+#get-started {
+  scroll-margin-top: 5.5rem;
+}
+
+.num-font {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum";
+}

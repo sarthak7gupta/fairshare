@@ -1,0 +1,18 @@
+{
+  "name": "@fairshare/core",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./currency": "./src/currency.ts",
+    "./guestLimits": "./src/guestLimits.ts",
+    "./guestCapabilities": "./src/guestCapabilities.ts",
+    "./normalizeText": "./src/normalizeText.ts",
+    "./searchNormalize": "./src/searchNormalize.ts",
+    "./groupBalance": "./src/groupBalance.ts",
+    "./netBalanceLabel": "./src/netBalanceLabel.ts",
+    "./guestLocal": "./src/guestLocal.ts",
+    "./simplifyDebts": "./src/simplifyDebts.ts"
+  }
+}

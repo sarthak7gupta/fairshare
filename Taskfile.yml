@@ -1,0 +1,41 @@
+version: "3"
+
+includes:
+  backend:
+    taskfile: backend/Taskfile.yml
+    dir: backend
+  frontend:
+    taskfile: frontend/Taskfile.yml
+    dir: frontend
+  core:
+    taskfile: packages/core/Taskfile.yml
+    dir: packages/core
+
+tasks:
+  default:
+    desc: List available tasks
+    cmds:
+      - task --list
+
+  install:
+    desc: Install backend and frontend dependencies
+    deps:
+      - backend:install
+      - frontend:install
+
+  dev:
+    desc: Run backend and frontend dev servers
+    deps:
+      - backend:dev
+      - frontend:dev
+
+  docker:
+    desc: Run stack with Docker Compose
+    cmds:
+      - docker compose up --build
+
+  test:
+    desc: Run backend and frontend checks
+    cmds:
+      - task backend:test
+      - task frontend:test

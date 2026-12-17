@@ -1,0 +1,44 @@
+version: "3"
+
+tasks:
+  install:
+    desc: Install npm dependencies
+    cmds:
+      - npm install
+
+  clean:
+    desc: Remove .next build cache (fix stale chunk 404s)
+    cmds:
+      - rm -rf .next
+
+  dev:
+    desc: Run Next.js on http://localhost:3000
+    cmds:
+      - npm run dev
+
+  dev:fresh:
+    desc: Clean .next then start dev server
+    deps:
+      - clean
+    cmds:
+      - npm run dev
+
+  build:
+    desc: Production build
+    cmds:
+      - npm run build
+
+  start:
+    desc: Serve production build
+    cmds:
+      - npm run start
+
+  lint:
+    desc: Run ESLint
+    cmds:
+      - npm run lint
+
+  test:
+    desc: Run Vitest unit tests
+    cmds:
+      - npm run test

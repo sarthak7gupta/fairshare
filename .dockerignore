@@ -1,0 +1,9 @@
+*
+!frontend/
+!packages/
+**/node_modules
+**/.next
+**/.env*
+**/*.pem
+**/*.key
+**/.vercel

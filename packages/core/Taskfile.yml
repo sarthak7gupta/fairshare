@@ -1,0 +1,7 @@
+version: "3"
+
+tasks:
+  install:
+    desc: "No npm dependencies (TypeScript sources consumed via file: link)"
+    cmds:
+      - echo "@fairshare/core has no install step"
